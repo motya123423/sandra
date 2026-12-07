@@ -3,7 +3,7 @@ const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-const ANSWER_WEBHOOK = "";
+const ANSWER_WEBHOOK = "https://date-invite-telegram.mr7964250.workers.dev";
 
 async function sendAnswers() {
   if (!ANSWER_WEBHOOK) return;
