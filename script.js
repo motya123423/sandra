@@ -3,6 +3,29 @@ const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+const ANSWER_WEBHOOK = "";
+
+async function sendAnswers() {
+  if (!ANSWER_WEBHOOK) return;
+
+  try {
+    await fetch(ANSWER_WEBHOOK, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        activity: state.activity,
+        place: state.place,
+        cuisine: state.cuisine,
+        day: state.day,
+        time: state.time,
+      }),
+      keepalive: true,
+    });
+  } catch (error) {
+    /* ответ всё равно показываем */
+  }
+}
+
 const state = {
   activity: "",
   place: "",
@@ -446,6 +469,7 @@ $$(".back").forEach((button) => {
 
 function showSuccess() {
   fillSummary($("#successSummary"));
+  sendAnswers();
   showScreen("screen-success", 6);
   celebrate();
 }
