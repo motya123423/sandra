@@ -383,6 +383,19 @@ h2:focus {
   color: var(--rose-deep);
 }
 
+.love-note {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  font-weight: 500;
+  color: var(--rose-deep);
+}
+
+.love-note span {
+  color: var(--rose);
+}
+
 .lede {
   max-width: 47ch;
   margin: 0;
