@@ -402,8 +402,17 @@ h2:focus {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-top: 34px;
+  gap: 14px;
+  margin-top: 38px;
+}
+
+#screen-invite .actions .btn {
+  padding: 21px 48px;
+  font-size: 1.16rem;
+}
+
+#screen-invite .actions .btn__heart {
+  font-size: 1em;
 }
 
 .btn {
